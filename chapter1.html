@@ -5,53 +5,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter 1 - Segi Tiga & Poligon</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="model-data.js"></script>
+  <script src="model-loader.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="output.css" rel="stylesheet">
   <style>
     .anim-img {
       position: relative;
-      /* relative */
       top: 30%;
-      /* top-[30%] */
       left: 30%;
-      /* left-[30%] */
       width: 40%;
-      /* w-[40%] */
       height: 40%;
-      /* h-[40%] */
     }
 
-    .top-bar {
+    .top-bar-turqoise {
       position: relative;
-      /* relative */
       width: 100%;
-      /* w-full */
       background-color: #0d9488;
-      /* bg-teal-600 */
+      /* Tailwind's */
       color: white;
-      /* text-white */
       display: flex;
-      /* flex */
       align-items: center;
-      /* items-center */
       border-radius: 0.375rem;
       /* rounded-md */
       padding-left: 1rem;
       /* px-4 */
       padding-right: 1rem;
       height: 2.75rem;
-      /* h-11 (44px) */
-    }
-
-    .top-bar-inside {
-      display: flex;
-      /* flex */
-      align-items: center;
-      /* items-center */
-      margin-left: 1rem;
-      /* ml-4 */
-      gap: 0.5rem;
-      /* space-x-2 = gap between horizontal children */
+      /* h-11 */
     }
 
     .three-bar {
@@ -60,13 +44,20 @@
       height: 1.75rem;
       /* h-7 */
       position: relative;
-      /* relative */
       left: 0;
-      /* left-0 */
       border-radius: 1rem;
       /* rounded-2xl */
     }
 
+    .top-bar-inside {
+      display: flex;
+      align-items: center;
+      margin-left: 1.2rem;
+      /* ml-4 */
+      gap: 0.8em;
+      /* space-x-2 */
+      font-size: 1.5rem
+    }
 
     /* Sidebar Overlay */
     .side-overlay {
@@ -85,14 +76,8 @@
       /* z-50 */
     }
 
-    .pad-title-sidebar {
-      padding: 0.75rem
-    }
-
-    /* Sidebar */
     .side-bar {
       position: fixed;
-      /* fixed */
       top: 0.5rem;
       /* top-2 */
       left: 0.5rem;
@@ -100,17 +85,32 @@
       bottom: 0.5rem;
       /* bottom-2 */
       z-index: 60;
-      /* z-60 */
       width: 18rem;
-      /* w-72 (72 * 0.25rem = 18rem) */
+      /* w-72 */
       background-color: #fcd34d;
       /* bg-amber-300 */
       border-radius: 0.5rem;
       /* rounded-lg */
     }
 
+    .pad-title-sidebar {
+      padding: 0.75rem;
+    }
+
+    .kandungan {
+      font-size: 1.25rem;
+      /* text-xl */
+      font-weight: 700;
+      /* font-bold */
+      color: #000000;
+      /* text-black */
+      font-family: 'WakNan';
+      /* font-[WakNan] */
+    }
+
     .pad-topic-sidebar {
       padding: 0.75rem;
+      /* py-3 */
     }
 
     .chp1-sidebar {
@@ -128,9 +128,10 @@
       /* text-sm */
       font-weight: 600;
       /* font-semibold */
-      font-family: 'WakNan', sans-serif;
+      font-family: 'WakNan';
       /* font-[WakNan] */
-      color: black;
+      color: #000000;
+      /* text-black */
       transition: background-color 0.2s;
     }
 
@@ -773,24 +774,84 @@
       /* items-center */
     }
 
-    .video-title {
+    /* 3d Model */
+    .threeD-white-box {
+      position: relative;
+      width: 100%;
+      /* w-[100%] */
+      height: 100%;
+      /* h-[100%] */
+      display: flex;
+      /* required for justify/align */
+      justify-content: center;
+      /* justify-center */
+      align-items: center;
+      /* items-center */
+      margin-left: auto;
+      margin-right: auto;
+      /* mx-auto */
+    }
+
+    .toggle-btn {
       position: absolute;
-      /* absolute */
-      top: -2rem;
-      /* -top-8 = -32px */
-      left: 1.25rem;
-      /* left-5 = 20px */
+      top: -1.9rem;
+      right: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      /* gap-2 = 0.5rem */
+      padding: 0rem;
+      /* p-2 = 0.5rem */
+    }
+
+    .tut-btn {
+      padding: 0.2rem 0.5rem;
+      /* py-2 px-4 */
       background-color: #fbbf24;
       /* bg-amber-400 */
-      color: #000000;
+      color: black;
       /* text-black */
+      border-radius: 0.3rem;
+      /* rounded-lg */
       font-weight: 700;
       /* font-bold */
-      padding: 0.25rem 0.75rem;
-      /* px-3 py-1 */
-      border-top-left-radius: 0.375rem;
-      border-top-right-radius: 0.375rem;
-      /* rounded-t-md = top-left + top-right */
+    }
+
+    .threeD-btn {
+      padding: 0.2rem 0.5rem;
+      /* py-2 px-4 */
+      background-color: #fbbf24;
+      /* bg-amber-400 */
+      color: black;
+      /* text-black */
+      border-radius: 0.3rem;
+      /* rounded-lg */
+      font-weight: 700;
+      /* font-bold */
+      transition: background-color 0.3s ease;
+    }
+
+    .threeD-btn:hover {
+      background-color: #f59e0b;
+      /* hover:bg-amber-500 */
+    }
+
+
+    .threeD-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .threeD-text {
+      position: absolute;
+      right: 0;
+      bottom: -4rem;
+      /* -bottom-16 = -4 * 16px = -64px */
+      font-size: 1.125rem;
+      /* text-lg = 18px */
+      font-family: 'WakNan', sans-serif;
+      color: black;
     }
 
     /* Modal */
@@ -829,6 +890,27 @@
       /* justify-between */
     }
 
+    .title-modal {
+      font-size: 1.25rem;
+      /* text-xl */
+      font-weight: 700;
+      /* font-bold */
+      color: black;
+      /* text-black */
+      font-family: WakNan;
+      /* font-[WakNan] */
+    }
+
+    .cancel {
+      font-size: 1.25rem;
+      /* text-xl */
+      font-weight: 700;
+      /* font-bold */
+      color: black;
+      /* text-black */
+      font-family: WakNan;
+      /* font-[WakNan] */
+    }
 
     .content-modal {
       display: flex;
@@ -918,7 +1000,7 @@
         /* h-[40%] */
       }
 
-      .top-bar {
+      .top-bar-turqoise {
         position: relative;
         /* relative */
         width: 100%;
@@ -996,7 +1078,7 @@
 
       .chp1-sidebar {
         padding-bottom: 0rem;
-        padding-top: 0.25rem;
+        padding-top: 0.2rem;
       }
 
       .chp2-sidebar {
@@ -1114,11 +1196,10 @@
 
       .question-border {
         height: 30%;
-        
       }
 
       .yellow-border {
-        width: 85%;
+        width: 80%;
         /* w-[60%] */
         padding: 0.7rem;
       }
@@ -1155,7 +1236,7 @@
       }
 
       .pad-ans {
-        width: 90%;
+        width: 100%;
         /* Corrected from w-[full] */
         padding: 0.8rem;
       }
@@ -1176,23 +1257,54 @@
 
       .video-white-box {
         padding: 1rem;
-        height: 14.5rem;
+        height: 15.5rem;
       }
 
-      .video-title {
+      /* 3d Model */
+      .threeD-white-box {
+        position: relative;
+        width: 60%;
+        height: 60%;
+      }
+
+      .toggle-btn {
         position: absolute;
-        /* absolute */
         top: -1.7rem;
-        /* -top-8 = -32px */
-        left: 1.25rem;
-        /* left-5 = 20px */
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        /* gap-2 = 0.5rem */
+        padding: 0rem;
+        /* p-2 = 0.5rem */
+      }
+
+      .tut-btn {
+        padding: 0.1rem 0.5rem;
+        border-radius: 0.2rem;
+        /* rounded-lg */
+      }
+
+      .threeD-btn {
+        padding: 0.1rem 0.5rem;
+        /* py-2 px-4 */
         background-color: #fbbf24;
         /* bg-amber-400 */
-        color: #000000;
+        color: black;
         /* text-black */
+        border-radius: 0.2rem;
+        /* rounded-lg */
         font-weight: 700;
         /* font-bold */
-        padding: 0.1rem 0.7rem;
+        transition: background-color 0.3s ease;
+      }
+
+      .threeD-text {
+        right: -3.5rem;
+        bottom: -3rem;
+        /* -bottom-16 = -4 * 16px = -64px */
+        font-size: 0.5rem;
+        /* text-lg = 18px */
+
       }
 
       .modal-white-box {
@@ -1253,7 +1365,7 @@
         /* gap-4 */
         position: fixed;
         /* fixed */
-        bottom: 0rem;
+        bottom: -0.5rem;
         /* bottom-12 */
         width: 100%;
         /* w-full */
@@ -1265,7 +1377,6 @@
         width: 26px;
         height: 26px;
       }
-
     }
 
     @media (min-width: 768px) and (orientation: landscape) {
@@ -1282,12 +1393,12 @@
         /* h-[40%] */
       }
 
-      .top-bar {
+      .top-bar-green {
         position: relative;
         /* relative */
         width: 100%;
         /* w-full */
-        background-color: #0d9488;
+        background-color: #065f46;
         /* bg-teal-600 */
         color: white;
         /* text-white */
@@ -1328,7 +1439,6 @@
         border-radius: 1rem;
         /* rounded-2xl */
       }
-
 
 
       .side-bar {
@@ -1472,19 +1582,19 @@
 
       .question-border {
         height: 50%;
-        ;
+
       }
 
       .yellow-border {
-        width: 85%;
+        width: 80%;
         /* w-[60%] */
         padding: 0.7rem;
       }
 
       .inside-image-content {
-        width: 100%;
+        width: 80%;
         /* w-full */
-        padding: 0.5rem;
+        padding: 1.5rem;
       }
 
       .zoom-ques {
@@ -1513,9 +1623,15 @@
       }
 
       .pad-ans {
-        width: 90%;
+        width: 100%;
         /* Corrected from w-[full] */
         padding: 0.8rem;
+      }
+
+      .ans-img-size {
+        height: 180%;
+        /* h-fit */
+        padding-top: 2rem;
       }
 
       .video-white-box {
@@ -1526,7 +1642,7 @@
       .video-title {
         position: absolute;
         /* absolute */
-        top: -1.7rem;
+        top: -1.68rem;
         /* -top-8 = -32px */
         left: 1.25rem;
         /* left-5 = 20px */
@@ -1536,13 +1652,53 @@
         /* text-black */
         font-weight: 700;
         /* font-bold */
-        padding: 0.1rem 0.7rem;
+        padding: 0.08rem 0.7rem;
       }
 
-      .ans-img-size {
-        height: 180%;
-        /* h-fit */
-        padding-top: 2rem;
+      /* 3d Model */
+      .threeD-white-box {
+        position: relative;
+        width: 60%;
+        height: 60%;
+      }
+
+      .toggle-btn {
+        position: absolute;
+        top: -1.7rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        /* gap-2 = 0.5rem */
+        padding: 0rem;
+        /* p-2 = 0.5rem */
+      }
+
+      .tut-btn {
+        padding: 0.1rem 0.5rem;
+        border-radius: 0.2rem;
+        /* rounded-lg */
+      }
+
+      .threeD-btn {
+        padding: 0.1rem 0.5rem;
+        /* py-2 px-4 */
+        background-color: #fbbf24;
+        /* bg-amber-400 */
+        color: black;
+        /* text-black */
+        border-radius: 0.2rem;
+        /* rounded-lg */
+        font-weight: 700;
+        /* font-bold */
+        transition: background-color 0.3s ease;
+      }
+
+      .threeD-text {
+        right: -4rem;
+        bottom: -3rem;
+        /* -bottom-16 = -4 * 16px = -64px */
+        font-size: 0.8rem;
+        /* text-lg = 18px */
       }
 
       .modal-white-box {
@@ -1580,7 +1736,7 @@
         /* gap-4 */
         position: fixed;
         /* fixed */
-        bottom: 0rem;
+        bottom: -0.5rem;
         /* bottom-12 */
         width: 100%;
         /* w-full */
@@ -1608,12 +1764,12 @@
         /* h-[40%] */
       }
 
-      .top-bar {
+      .top-bar-green {
         position: relative;
         /* relative */
         width: 100%;
         /* w-full */
-        background-color: #0d9488;
+        background-color: #065f46;
         /* bg-teal-600 */
         color: white;
         /* text-white */
@@ -1639,7 +1795,7 @@
         /* ml-4 */
         gap: 0.5rem;
         /* space-x-2 = gap between horizontal children */
-        font-size: 0.8rem;
+        font-size: 0.9rem;
       }
 
       .three-bar {
@@ -1675,12 +1831,90 @@
         /* rounded-lg */
       }
 
+      .chp1-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp2-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp3-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp4-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp5-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp6-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp7-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp8-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp9-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp10-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp11-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp12-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .chp13-sidebar {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+      }
+
       .content-border {
         display: flex;
         /* flex */
         flex-direction: row;
         /* flex-row */
-        width: 90%;
+        width: 95%;
         /* w-11/12 */
         margin-left: auto;
         /* mx-auto */
@@ -1725,11 +1959,11 @@
       }
 
       .question-border {
-        height: 100%;
+        height: 102%;
       }
 
       .yellow-border {
-        width: 80%;
+        width: 70%;
         /* w-[60%] */
         padding: 1rem;
       }
@@ -1774,6 +2008,7 @@
 
       .video-white-box {
         padding: 1rem;
+        height: inherit;
       }
 
       .video-title {
@@ -1793,8 +2028,54 @@
       }
 
       .ans-img-size {
-        height: 100%;
+        height: 80%;
         padding-top: 2rem;
+      }
+
+      /* 3d Model */
+      .threeD-white-box {
+        position: relative;
+        width: 60%;
+        height: 60%;
+      }
+
+      .toggle-btn {
+        position: absolute;
+        top: -1.65rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        /* gap-2 = 0.5rem */
+        padding: 0rem;
+        /* p-2 = 0.5rem */
+      }
+
+      .tut-btn {
+        padding: 0.1rem 0.5rem;
+        border-radius: 0.3rem;
+        /* rounded-lg */
+      }
+
+      .threeD-btn {
+        padding: 0.1rem 0.5rem;
+        /* py-2 px-4 */
+        background-color: #fbbf24;
+        /* bg-amber-400 */
+        color: black;
+        /* text-black */
+        border-radius: 0.3rem;
+        /* rounded-lg */
+        font-weight: 700;
+        /* font-bold */
+        transition: background-color 0.3s ease;
+      }
+
+      .threeD-text {
+        right: -4.5rem;
+        bottom: -9rem;
+        /* -bottom-16 = -4 * 16px = -64px */
+        font-size: 0.8rem;
+        /* text-lg = 18px */
       }
 
       .modal-white-box {
@@ -1832,7 +2113,7 @@
         /* gap-4 */
         position: fixed;
         /* fixed */
-        bottom: 0rem;
+        bottom: -0.5rem;
         /* bottom-12 */
         width: 100%;
         /* w-full */
@@ -1840,9 +2121,16 @@
         /* p-2 */
       }
 
+      .nav-btn svg {
+        width: 30px;
+        height: 30px;
+        stroke-width: 5;
+      }
+
+
       .pagination-btn {
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
       }
     }
 
@@ -1860,12 +2148,12 @@
         /* h-[40%] */
       }
 
-      .top-bar {
+      .top-bar-green {
         position: relative;
         /* relative */
         width: 100%;
         /* w-full */
-        background-color: #0d9488;
+        background-color: #065f46;
         /* bg-teal-600 */
         color: white;
         /* text-white */
@@ -1907,6 +2195,10 @@
         /* rounded-2xl */
       }
 
+      .pad-title-sidebar {
+        padding: 1rem
+      }
+
       .side-bar {
         position: fixed;
         /* fixed */
@@ -1928,70 +2220,82 @@
       }
 
       .chp1-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp2-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp3-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp4-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp5-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp6-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp7-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp8-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp9-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp10-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp11-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp12-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
 
       .chp13-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
+        padding-bottom: 0.6rem;
+        padding-top: 0.6rem;
+        font-size: 1.2rem;
       }
-
 
       .content-border {
         display: flex;
@@ -2003,7 +2307,7 @@
         margin-left: auto;
         /* mx-auto */
         margin-right: auto;
-        margin-top: 1.5rem;
+        margin-top: 1rem;
         /* mt-6 */
         gap: 0.5rem;
         /* gap-4 */
@@ -2043,8 +2347,8 @@
       }
 
       .question-border {
-        height: 70%;
-        
+        height: 80%;
+
       }
 
       .yellow-border {
@@ -2086,7 +2390,7 @@
       }
 
       .pad-ans {
-        width: 90%;
+        width: 100%;
         /* Corrected from w-[full] */
         padding: 0.8rem;
       }
@@ -2115,6 +2419,52 @@
       .ans-img-size {
         height: 100%;
         padding-top: 2rem;
+      }
+
+      /* 3d Model */
+      .threeD-white-box {
+        position: relative;
+        width: 60%;
+        height: 60%;
+      }
+
+      .toggle-btn {
+        position: absolute;
+        top: -1.65rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        /* gap-2 = 0.5rem */
+        padding: 0rem;
+        /* p-2 = 0.5rem */
+      }
+
+      .tut-btn {
+        padding: 0.1rem 0.5rem;
+        border-radius: 0.3rem;
+        /* rounded-lg */
+      }
+
+      .threeD-btn {
+        padding: 0.1rem 0.5rem;
+        /* py-2 px-4 */
+        background-color: #fbbf24;
+        /* bg-amber-400 */
+        color: black;
+        /* text-black */
+        border-radius: 0.3rem;
+        /* rounded-lg */
+        font-weight: 700;
+        /* font-bold */
+        transition: background-color 0.3s ease;
+      }
+
+      .threeD-text {
+        right: -4.5rem;
+        bottom: -6rem;
+        /* -bottom-16 = -4 * 16px = -64px */
+        font-size: 0.8rem;
+        /* text-lg = 18px */
       }
 
       .modal-white-box {
@@ -2147,12 +2497,18 @@
 
       }
 
+      .nav-btn svg {
+        width: 30px;
+        height: 30px;
+        stroke-width: 5;
+      }
+
       .page-nav {
         gap: 1rem;
         /* gap-4 */
         position: fixed;
         /* fixed */
-        bottom: 0rem;
+        bottom: -0.5rem;
         /* bottom-12 */
         width: 100%;
         /* w-full */
@@ -2161,8 +2517,8 @@
       }
 
       .pagination-btn {
-        width: 28px;
-        height: 28px;
+        width: 32px;
+        height: 32px;
       }
     }
 
@@ -2174,18 +2530,18 @@
         /* top-[30%] */
         left: 30%;
         /* left-[30%] */
-        width: 45%;
+        width: 40%;
         /* w-[40%] */
-        height: 45%;
+        height: 40%;
         /* h-[40%] */
       }
 
-      .top-bar {
+      .top-bar-green {
         position: relative;
         /* relative */
         width: 100%;
         /* w-full */
-        background-color: #0d9488;
+        background-color: #065f46;
         /* bg-teal-600 */
         color: white;
         /* text-white */
@@ -2227,6 +2583,11 @@
         /* rounded-2xl */
       }
 
+      .pad-title-sidebar {
+        padding: 1rem
+      }
+
+
       .side-bar {
         position: fixed;
         /* fixed */
@@ -2248,81 +2609,81 @@
       }
 
       .chp1-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp2-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp3-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp4-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp5-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp6-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp7-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp8-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp9-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp10-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp11-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp12-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .chp13-sidebar {
-        padding-bottom: 0.5rem;
-        padding-top: 0.5rem;
-        font-size: 1rem;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+        font-size: 1.2rem;
       }
 
       .content-border {
@@ -2330,7 +2691,7 @@
         /* flex */
         flex-direction: row;
         /* flex-row */
-        width: 90%;
+        width: 95%;
         /* w-11/12 */
         margin-left: auto;
         /* mx-auto */
@@ -2375,8 +2736,8 @@
       }
 
       .question-border {
-        height: 100%;
-        
+        height: 102%;
+
       }
 
       .yellow-border {
@@ -2449,6 +2810,52 @@
         padding-top: 2rem;
       }
 
+      /* 3d Model */
+      .threeD-white-box {
+        position: relative;
+        width: 60%;
+        height: 60%;
+      }
+
+      .toggle-btn {
+        position: absolute;
+        top: -1.65rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        /* gap-2 = 0.5rem */
+        padding: 0rem;
+        /* p-2 = 0.5rem */
+      }
+
+      .tut-btn {
+        padding: 0.1rem 0.5rem;
+        border-radius: 0.3rem;
+        /* rounded-lg */
+      }
+
+      .threeD-btn {
+        padding: 0.1rem 0.5rem;
+        /* py-2 px-4 */
+        background-color: #fbbf24;
+        /* bg-amber-400 */
+        color: black;
+        /* text-black */
+        border-radius: 0.3rem;
+        /* rounded-lg */
+        font-weight: 700;
+        /* font-bold */
+        transition: background-color 0.3s ease;
+      }
+
+      .threeD-text {
+        right: -4.5rem;
+        bottom: -6rem;
+        /* -bottom-16 = -4 * 16px = -64px */
+        font-size: 0.8rem;
+        /* text-lg = 18px */
+      }
+
       .modal-white-box {
         margin-top: 10rem;
         /* mt-20 = 80px */
@@ -2464,6 +2871,14 @@
         padding: 1rem;
       }
 
+      .title-modal {
+        font-size: 1.5rem;
+      }
+
+      .cancel {
+        font-size: 1.5rem;
+      }
+
       .content-modal {
         display: flex;
         /* flex */
@@ -2477,6 +2892,12 @@
         /* h-[85%] */
         bottom: 1rem;
 
+      }
+
+      .nav-btn svg {
+        width: 30px;
+        height: 30px;
+        stroke-width: 5;
       }
 
       .page-nav {
@@ -2501,48 +2922,27 @@
     @media (min-width: 1280px) and (orientation: landscape) {
       .anim-img {
         position: relative;
-        /* relative */
         top: 30%;
-        /* top-[30%] */
         left: 30%;
-        /* left-[30%] */
         width: 40%;
-        /* w-[40%] */
         height: 40%;
-        /* h-[40%] */
       }
 
-      .top-bar {
+      .top-bar-turqoise {
         position: relative;
-        /* relative */
         width: 100%;
-        /* w-full */
         background-color: #0d9488;
-        /* bg-teal-600 */
+        /* Tailwind's bg-pink-800 */
         color: white;
-        /* text-white */
         display: flex;
-        /* flex */
         align-items: center;
-        /* items-center */
         border-radius: 0.375rem;
         /* rounded-md */
         padding-left: 1rem;
         /* px-4 */
         padding-right: 1rem;
         height: 2.75rem;
-        /* h-11 (44px) */
-      }
-
-      .top-bar-inside {
-        display: flex;
-        /* flex */
-        align-items: center;
-        /* items-center */
-        margin-left: 1rem;
-        /* ml-4 */
-        gap: 0.5rem;
-        /* space-x-2 = gap between horizontal children */
+        /* h-11 */
       }
 
       .three-bar {
@@ -2551,13 +2951,20 @@
         height: 1.75rem;
         /* h-7 */
         position: relative;
-        /* relative */
         left: 0;
-        /* left-0 */
         border-radius: 1rem;
         /* rounded-2xl */
       }
 
+      .top-bar-inside {
+        display: flex;
+        align-items: center;
+        margin-left: 1.2rem;
+        /* ml-4 */
+        gap: 0.8em;
+        /* space-x-2 */
+        font-size: 1.2rem
+      }
 
       /* Sidebar Overlay */
       .side-overlay {
@@ -2576,10 +2983,8 @@
         /* z-50 */
       }
 
-      /* Sidebar */
       .side-bar {
         position: fixed;
-        /* fixed */
         top: 0.5rem;
         /* top-2 */
         left: 0.5rem;
@@ -2587,13 +2992,32 @@
         bottom: 0.5rem;
         /* bottom-2 */
         z-index: 60;
-        /* z-60 */
         width: 18rem;
-        /* w-72 (72 * 0.25rem = 18rem) */
+        /* w-72 */
         background-color: #fcd34d;
         /* bg-amber-300 */
         border-radius: 0.5rem;
         /* rounded-lg */
+      }
+
+      .pad-title-sidebar {
+        padding: 0.75rem;
+      }
+
+      .kandungan {
+        font-size: 1.25rem;
+        /* text-xl */
+        font-weight: 700;
+        /* font-bold */
+        color: #000000;
+        /* text-black */
+        font-family: 'WakNan';
+        /* font-[WakNan] */
+      }
+
+      .pad-topic-sidebar {
+        padding: 0.75rem;
+        /* py-3 */
       }
 
       .chp1-sidebar {
@@ -2611,9 +3035,10 @@
         /* text-sm */
         font-weight: 600;
         /* font-semibold */
-        font-family: 'WakNan', sans-serif;
+        font-family: 'WakNan';
         /* font-[WakNan] */
-        color: black;
+        color: #000000;
+        /* text-black */
         transition: background-color 0.2s;
       }
 
@@ -2934,6 +3359,8 @@
         /* hover:bg-amber-200 */
       }
 
+      /* Content Border */
+
       .content-border {
         display: flex;
         /* flex */
@@ -3219,7 +3646,7 @@
 
 
       .ans-img-size {
-        height: 100%;
+        height: fit-content;
         /* h-fit */
         width: auto;
         /* w-auto */
@@ -3254,24 +3681,84 @@
         /* items-center */
       }
 
-      .video-title {
+      /* 3d Model */
+      .threeD-white-box {
+        position: relative;
+        width: 100%;
+        /* w-[100%] */
+        height: 100%;
+        /* h-[100%] */
+        display: flex;
+        /* required for justify/align */
+        justify-content: center;
+        /* justify-center */
+        align-items: center;
+        /* items-center */
+        margin-left: auto;
+        margin-right: auto;
+        /* mx-auto */
+      }
+
+      .toggle-btn {
         position: absolute;
-        /* absolute */
-        top: -2rem;
-        /* -top-8 = -32px */
-        left: 1.25rem;
-        /* left-5 = 20px */
+        top: -1.9rem;
+        right: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        /* gap-2 = 0.5rem */
+        padding: 0rem;
+        /* p-2 = 0.5rem */
+      }
+
+      .tut-btn {
+        padding: 0.2rem 0.5rem;
+        /* py-2 px-4 */
         background-color: #fbbf24;
         /* bg-amber-400 */
-        color: #000000;
+        color: black;
         /* text-black */
+        border-radius: 0.3rem;
+        /* rounded-lg */
         font-weight: 700;
         /* font-bold */
-        padding: 0.25rem 0.75rem;
-        /* px-3 py-1 */
-        border-top-left-radius: 0.375rem;
-        border-top-right-radius: 0.375rem;
-        /* rounded-t-md = top-left + top-right */
+      }
+
+      .threeD-btn {
+        padding: 0.2rem 0.5rem;
+        /* py-2 px-4 */
+        background-color: #fbbf24;
+        /* bg-amber-400 */
+        color: black;
+        /* text-black */
+        border-radius: 0.3rem;
+        /* rounded-lg */
+        font-weight: 700;
+        /* font-bold */
+        transition: background-color 0.3s ease;
+      }
+
+      .threeD-btn:hover {
+        background-color: #f59e0b;
+        /* hover:bg-amber-500 */
+      }
+
+
+      .threeD-img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .threeD-text {
+        position: absolute;
+        right: 0;
+        bottom: -4rem;
+        /* -bottom-16 = -4 * 16px = -64px */
+        font-size: 1.125rem;
+        /* text-lg = 18px */
+        font-family: 'WakNan', sans-serif;
+        color: black;
       }
 
       /* Modal */
@@ -3310,6 +3797,27 @@
         /* justify-between */
       }
 
+      .title-modal {
+        font-size: 1.25rem;
+        /* text-xl */
+        font-weight: 700;
+        /* font-bold */
+        color: black;
+        /* text-black */
+        font-family: WakNan;
+        /* font-[WakNan] */
+      }
+
+      .cancel {
+        font-size: 1.25rem;
+        /* text-xl */
+        font-weight: 700;
+        /* font-bold */
+        color: black;
+        /* text-black */
+        font-family: WakNan;
+        /* font-[WakNan] */
+      }
 
       .content-modal {
         display: flex;
@@ -3385,10 +3893,10 @@
         cursor: not-allowed;
       }
     }
-
-    /* Match the question, answer, tutorial, and image modal sizing in Chapter 2. */
+    /* Match Chapter 7's panel, tab, and enlarged-image sizing. */
     :root {
       --chapter-card-height: clamp(160px, calc((100dvh - 320px) / 2), 360px);
+      --pagination-clearance: 6rem;
     }
 
     .content-border {
@@ -3398,7 +3906,7 @@
       gap: 1.5rem;
       width: 92%;
       margin-top: 2.5rem;
-      margin-bottom: 0;
+      margin-bottom: 7rem;
     }
 
     .chapter-left {
@@ -3418,8 +3926,7 @@
       flex: none;
     }
 
-    .title-question,
-    .video-title {
+    .title-question {
       top: -2rem;
       left: 1.25rem;
       padding: 0.25rem 0.75rem;
@@ -3456,7 +3963,9 @@
       outline-offset: 2px;
     }
 
-    .dummy-answer.hidden {
+    .dummy-answer.hidden,
+    .real-answer.hidden,
+    .threeD-white-box.hidden {
       display: none;
     }
 
@@ -3499,6 +4008,42 @@
       object-fit: contain;
     }
 
+    .threeD-white-box {
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: 3rem;
+      overflow: hidden;
+    }
+
+    .threeD-img {
+      position: static;
+      transform: none;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .toggle-btn {
+      top: -2rem;
+      left: 1.25rem;
+      right: auto;
+      gap: 0.5rem;
+      padding: 0;
+      z-index: 1;
+    }
+
+    .tut-btn,
+    .threeD-btn {
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.375rem 0.375rem 0 0;
+    }
+
+    .threeD-text {
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      text-align: center;
+    }
+
     .image-overlay {
       position: fixed;
       inset: 0;
@@ -3512,6 +4057,13 @@
       height: auto;
       margin: 0;
       overflow: hidden;
+      border-radius: 0.5rem;
+    }
+
+    .modal-white-box.answer-modal {
+      inset: 2rem;
+      z-index: 62;
+      border-radius: 0.5rem;
     }
 
     .modal-white-box:not(.hidden) {
@@ -3542,6 +4094,15 @@
       height: auto;
       padding: 0;
       object-fit: contain;
+    }
+
+    .answer-modal .content-modal {
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .answer-modal .content-modal > img {
+      width: auto;
+      height: auto;
     }
 
     .content-modal .inside-content-border,
@@ -3577,7 +4138,8 @@
         min-height: 0;
       }
 
-      .modal-white-box {
+      .modal-white-box,
+      .modal-white-box.answer-modal {
         inset: 1rem;
       }
 
@@ -3586,26 +4148,26 @@
       }
     }
 
-    /* Keep all three panels above pagination on short landscape screens. */
+    /* Keep the panels and tabs above pagination on short landscape screens. */
     @media (min-width: 768px) and (orientation: landscape) and (max-height: 600px) {
       :root {
-        --chapter-card-height: clamp(100px, calc((100dvh - 180px) / 2), 175px);
+        --chapter-card-height: clamp(100px, calc((100dvh - 290px) / 2), 175px);
       }
 
       .content-border {
         margin-top: 1.25rem;
       }
 
-      .title-question,
-      .video-title {
+      .title-question {
         top: auto;
         bottom: 100%;
         z-index: 2;
       }
 
       .title-question,
-      .video-title,
-      .answer-title {
+      .answer-title,
+      .tut-btn,
+      .threeD-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -3630,6 +4192,12 @@
         height: 1rem;
       }
 
+      .toggle-btn {
+        top: auto;
+        bottom: 100%;
+        z-index: 2;
+      }
+
       .yellow-border {
         flex-basis: 42%;
         padding: 0.65rem;
@@ -3641,11 +4209,127 @@
         max-height: calc(100dvh - 210px);
       }
     }
+
+    /* Keep the 3D panel stable while Jawapan opens and closes. */
+    @media (min-width: 768px) and (orientation: landscape) {
+      .content-border {
+        grid-template-rows: calc(var(--chapter-card-height) + var(--chapter-card-height) + 3rem);
+      }
+
+      .chapter-left {
+        height: 100%;
+        min-height: 0;
+      }
+
+      .answer-margin {
+        flex: 0 0 auto;
+        min-height: 0;
+      }
+
+      .dummy-answer {
+        flex: none;
+        height: clamp(4rem, 10dvh, 7rem);
+        min-height: 0;
+      }
+
+      .real-answer {
+        flex: none;
+        height: auto;
+        max-height: var(--chapter-card-height);
+      }
+
+      .real-answer .pad-ans {
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .real-answer .pad-ans img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: calc(var(--chapter-card-height) - 2rem);
+        object-fit: contain;
+      }
+
+      .video-white-box {
+        height: 100%;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+      .inside-image-content {
+        padding: 0.5rem;
+      }
+
+      .real-answer .pad-ans {
+        padding: 0.25rem;
+      }
+
+      .real-answer .pad-ans img {
+        max-height: calc(var(--chapter-card-height) - 0.5rem);
+      }
+
+      #model-container {
+        width: 100%;
+        height: 100%;
+      }
+
+      #model-container .threeD-text {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (min-width: 768px) and (orientation: landscape) and (max-height: 600px) {
+      .content-border {
+        grid-template-rows: calc(var(--chapter-card-height) + var(--chapter-card-height) + 2.75rem);
+      }
+
+      .chapter-left,
+      .answer-margin {
+        min-height: 0;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1279px) and (orientation: landscape) and (max-height: 600px) {
+      .content-border {
+        grid-template-rows: calc(var(--chapter-card-height) + var(--chapter-card-height) + 4.75rem);
+      }
+
+      .question-border {
+        height: calc(var(--chapter-card-height) + 2rem);
+      }
+
+      .question-border .inside-image-content {
+        padding: 0.125rem;
+      }
+    }
+
+    @media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) and (min-height: 601px) {
+      .page-nav {
+        bottom: 2rem;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 480px) {
+      :root {
+        --pagination-clearance: 3.5rem;
+      }
+
+      .page-nav {
+        bottom: 0.5rem;
+      }
+    }
   </style>
+
 </head>
 
-<body class="w-full min-h-screen flex flex-col"
-  style="background-image: url('images/main/lk-bg-soalan-turqoise.png'); background-size: cover; background-position: center;">
+<body class="relative bg-center bg-cover min-h-screen w-full"
+  style="background-image: url('images/main/lk-bg-soalan-turqoise.png');">
 
   <!-- Modal Overlay Animation -->
   <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-80 z-[79] hidden"></div>
@@ -3654,13 +4338,14 @@
   <div id="hs-basic-modal"
     class="opacity-0 pointer-events-none transition-all duration-500 size-full fixed top-0 start-0 z-[80]">
     <div class="h-full w-full">
-      <img id="modal-image" class="anim-img " src="images/main/transition-anim-1.gif" alt="Popup Image" />
+      <img id="modal-image" class="anim-img "
+        src="images/main/transition-anim-1.gif" alt="Popup Image" />
     </div>
   </div>
 
   <!-- Navigation Bar -->
   <div class="p-4">
-    <div class="top-bar">
+    <div class="top-bar-turqoise">
       <!-- Mobile Menu Button -->
       <button type="button" id="toggleSidebar"
         class="relative inline-flex justify-center items-center gap-x-2 text-start rounded-lg shadow-sm align-middle focus:outline-none"
@@ -3682,7 +4367,7 @@
         <span class="text-gray-200 p-2">&gt;</span>
         <span class="text-gray-200">Lukisan Kejuruteraan</span>
         <span class="text-gray-200 p-2">&gt;</span>
-        <span class="text-white font-bold font-[WakNan]">1. Segi Tiga dan Poligon</span>
+        <span class="text-white font-bold font-[WakNan]">1. Segi Tiga & Poligon</span>
       </nav>
     </div>
   </div>
@@ -3692,7 +4377,7 @@
 
   <div id="sidebar" class="side-bar transform -translate-x-full transition-transform duration-300">
     <div class="pad-title-sidebar">
-      <h2 class="text-xl font-bold text-black font-[WakNan]">Kandungan</h2>
+      <h2 class="kandungan">Kandungan</h2>
     </div>
     <nav class="pad-topic-sidebar">
       <ul class="">
@@ -3752,9 +4437,10 @@
     </nav>
   </div>
 
-  <!-- Content Container -->
+  <!--Content-->
+
   <div class="content-border">
-    <!-- Left Panel: Question & Diagram -->
+    <!-- Left Panel: Question & Diagram Container -->
     <div class="chapter-left relative w-full rounded-lg">
       <div class="title-question">
         Soalan
@@ -3765,6 +4451,7 @@
           <div class="text-gray-800"> <!-- Question content goes here --> </div>
         </div>
       </div>
+
 
       <!-- Answer Section -->
       <div id="kapla-ansa" class="answer-margin">
@@ -3785,31 +4472,41 @@
 
     </div>
 
-    <!-- Right Panel: Video Tutorial -->
+    <!-- Right Panel: Video Tutorial Container-->
     <div class="video-white-box">
-      <div class="video-title">
-        Tutorial
-      </div>
-      <video id="tutorial-video" controls class="relative w-full rounded-lg shadow-md border">
-        <source src="" type="video/webm">
+      <video id="tutorial-video" controls class="relative w-full mt-6 rounded-lg shadow-md border">
+        <source src="" type="video/mp4">
         Your browser does not support the video tag.
       </video>
+
+      <!-- 3D Model Mode -->
+      <div id="model-container" class="model-mode threeD-white-box hidden"></div>
+
+      <!-- Toggle Buttons -->
+      <div class="toggle-btn">
+        <button id="tutorial-btn" type="button" class="tut-btn">
+          Tutorial
+        </button>
+        <button id="model-btn" type="button" class="threeD-btn">
+          3D Model
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Modal -->
   <div id="image-overlay" class="image-overlay hidden"></div>
-  <div id="modal" class="modal-white-box hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="modal" class="hidden modal-white-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="pad-soalan-cancel">
-      <h2 id="modal-title" class="text-xl font-bold text-black font-[WakNan]">Modal Title</h2>
-      <button id="X" class="text-2xl font-bold text-black font-[WakNan]">X</button>
+      <h2 id="modal-title" class="title-modal">Modal Title</h2>
+      <button id="X" class="cancel">X</button>
     </div>
     <div id="modal-content" class="content-modal">
     </div>
   </div>
 
   <!-- Pagination Navigation -->
-  <div class="flex justify-center items-center page-nav">
+  <div class="flex justify-center items-center page-nav ">
     <button onclick="prevTab()" id="prevBtn" class="nav-btn">
       <svg class="text-amber-400 hover:text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none"
         viewBox="0 0 24 24" stroke="currentColor">
@@ -3827,6 +4524,7 @@
       </svg>
     </button>
   </div>
+
 
   <script>
     const tabs = [
@@ -3854,7 +4552,100 @@
 
     let currentTab = 0;
 
+    let scene, camera, renderer, controls;
+
+    function resizeModel() {
+      const container = document.getElementById("model-container");
+      if (!renderer || container.classList.contains("hidden")) return;
+
+      const panel = container.closest(".video-white-box");
+      const landscapeModel = window.matchMedia("(min-width: 768px) and (orientation: landscape)").matches;
+      const size = Math.max(120, Math.floor(Math.min(
+        panel.clientWidth - 32,
+        panel.clientHeight - (landscapeModel ? 64 : 96),
+        640
+      )));
+      renderer.setSize(size, size);
+      camera.aspect = 1;
+      camera.fov = landscapeModel ? 58 : 75;
+      camera.updateProjectionMatrix();
+    }
+
+    window.addEventListener("resize", resizeModel);
+
+    function initializeModel(modelPath) {
+      // Clear previous scene if exists
+      if (scene) {
+        scene.remove.apply(scene, scene.children);
+      }
+
+      // Create scene, camera, and renderer
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+
+      const container = document.getElementById("model-container");
+      container.classList.remove("hidden");
+      container.innerHTML = ""; // Clear previous renderer
+      renderer.setSize(240, 240);
+      renderer.domElement.classList.add("threeD-img");
+      container.appendChild(renderer.domElement);
+
+      scene.background = new THREE.Color(0xffffff);
+
+      // Add lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 1.0);
+      directionalLight.position.set(0, 1, 1);
+      scene.add(directionalLight);
+
+      // Load GLTF model
+      const loader = new THREE.GLTFLoader();
+      loadGlbModel(loader, modelPath, (gltf) => {
+        const model = gltf.scene;
+
+        // Scale and center the model
+        const box = new THREE.Box3().setFromObject(model);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+
+        // Position the model
+        model.position.sub(center);
+
+        // Scale the model to fit
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const scale = 5 / maxDim;
+        model.scale.set(scale, scale, scale);
+        // model.rotation.y = -0.7;
+        // model.rotation.x = 0.75;
+
+        scene.add(model);
+
+        // Position camera
+        camera.position.z = 7.5;
+
+        // Add orbit controls
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.25;
+        controls.screenSpacePanning = false;
+        controls.maxPolarAngle = Math.PI / 2;
+
+        // Animate
+        function animate() {
+          requestAnimationFrame(animate);
+          controls.update();
+          renderer.render(scene, camera);
+        }
+        animate();
+      });
+
+      container.classList.add("hidden");
+    }
+
     function loadTab() {
+      if (!modal.classList.contains("hidden")) closeImageModal();
       const tab = tabs[currentTab];
 
       // Inject the question and diagram into the container
@@ -3862,7 +4653,9 @@
         <div class="inside-content-border">
             <!-- Left Side: Question -->
             <div class="yellow-border">
-                <p class="text-gray-900 font-semibold">${tab.question}</p>
+                <p class="text-gray-900 font-semibold pb-3">${tab.question}</p>
+                ${tab.point1 ? `<p class="text-gray-900 font-semibold pb-3">a) ${tab.point1}</p>` : ''}
+                ${tab.point2 ? `<p class="text-gray-900 font-semibold">b) ${tab.point2}</p>` : ''}
             </div>
 
             <!-- Right Side: Diagram -->
@@ -3891,13 +4684,55 @@
       // Inject tutorial video
       document.getElementById('tutorial-video').src = tab.video;
 
+      // Handle 3D Model and Tutorial Mode
+      const tutorialBtn = document.getElementById("tutorial-btn");
+      const modelBtn = document.getElementById("model-btn");
+      const tutorialVideo = document.getElementById("tutorial-video");
+      const modelContainer = document.getElementById("model-container");
+
+      // Reset to tutorial mode by default
+      tutorialVideo.classList.add("active-mode");
+      modelContainer.classList.remove("active-mode");
+      tutorialBtn.classList.add("bg-amber-400");
+      modelBtn.classList.remove("bg-green-500");
+
+      tutorialVideo.classList.remove("hidden");
+      modelContainer.classList.add("hidden");
+
+      // Check if 3D model exists for this tab
+      if (tab.object) {
+        modelBtn.style.display = "block";
+
+        // Initialize 3D model when switching to tab with a model
+        initializeModel(tab.object);
+      } else {
+        modelBtn.style.display = "none";
+      }
+
+      tutorialBtn.onclick = () => {
+        tutorialVideo.classList.remove("hidden");
+        modelContainer.classList.add("hidden");
+      };
+
+      modelBtn.onclick = () => {
+        tutorialVideo.classList.add("hidden");
+        modelContainer.classList.remove("hidden");
+
+        if (!modelContainer.querySelector(".threeD-text")) {
+          const hintText = document.createElement("p");
+          hintText.className = "threeD-text";
+          hintText.textContent = "Putar objek untuk melihat dari arah berbeza.";
+          modelContainer.appendChild(hintText);
+        }
+        requestAnimationFrame(resizeModel);
+      };
+
       // Inject the answer content
-      document.getElementById("answer-container").innerHTML = `
+      document.getElementById('answer-container').innerHTML = `
             <div class="pad-ans">
             <img src='${tab.answer}' alt='Answer Image' />
-            
             <!-- Zoom Answer Button -->
-            <button id="zoom-answer-btn" type="button" class="zoom-ans">
+            <button id="zoom-answer-btn" type="button" class="py-2 px-2 absolute right-2 bottom-2 text-sm font-medium rounded-lg bg-transparent text-gray-800 hover:text-amber-500">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4a1 1 0 011-1h4m6 0h4a1 1 0 011 1v4m0 6v4a1 1 0 01-1 1h-4m-6 0H5a1 1 0 01-1-1v-4"></path>
             </svg>
@@ -3908,7 +4743,7 @@
       document
         .getElementById("zoom-answer-btn")
         .addEventListener("click", () => {
-          openImageModal("Jawapan", '<img src="' + tab.answer + '" alt="Answer Image" />');
+          openImageModal("Jawapan", '<img src="' + tab.answer + '" alt="Answer Image" />', true);
         });
 
       // Disable/enable pagination buttons based on position
@@ -3979,15 +4814,19 @@
     const modalBtn = document.getElementById("X");
     const imageOverlay = document.getElementById("image-overlay");
 
-    function openImageModal(title, content) {
+    function openImageModal(title, content, isAnswer = false) {
       modalTitle.textContent = title;
       modalContent.innerHTML = content;
+      modal.classList.toggle("answer-modal", isAnswer);
+      document.querySelector(".page-nav").classList.toggle("hidden", isAnswer);
       modal.classList.remove("hidden");
       imageOverlay.classList.remove("hidden");
     }
 
     function closeImageModal() {
       modal.classList.add("hidden");
+      modal.classList.remove("answer-modal");
+      document.querySelector(".page-nav").classList.remove("hidden");
       imageOverlay.classList.add("hidden");
       modalContent.innerHTML = "";
     }
@@ -4002,7 +4841,6 @@
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("sidebarOverlay");
     const toggleBtn = document.getElementById("toggleSidebar");
-
 
     toggleBtn.addEventListener("click", () => {
       sidebar.classList.toggle("-translate-x-full");
@@ -4036,8 +4874,8 @@
       setTimeout(closeModal, 2000);
     });
 
-
   </script>
+
 </body>
 
 </html>
