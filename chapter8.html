@@ -4051,17 +4051,13 @@
       background: rgba(0, 0, 0, 0.7);
     }
 
-    .page-nav {
-      z-index: 61;
-    }
-
     .modal-white-box {
-      inset: 0 0 var(--pagination-clearance);
+      inset: 2rem;
       width: auto;
       height: auto;
       margin: 0;
       overflow: hidden;
-      border-radius: 0;
+      border-radius: 0.5rem;
     }
 
     .modal-white-box.answer-modal {
@@ -4086,7 +4082,7 @@
       min-height: 0;
       width: 100%;
       height: auto;
-      padding: 0 1rem 0.5rem;
+      padding: 0 1.5rem 1.5rem;
       overflow: auto;
     }
 
@@ -4094,8 +4090,8 @@
       display: block;
       max-width: 100%;
       max-height: 100%;
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
       padding: 0;
       object-fit: contain;
     }
@@ -4142,6 +4138,7 @@
         min-height: 0;
       }
 
+      .modal-white-box,
       .modal-white-box.answer-modal {
         inset: 1rem;
       }

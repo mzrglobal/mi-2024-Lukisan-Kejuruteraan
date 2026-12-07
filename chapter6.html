@@ -3910,9 +3910,10 @@
       }
     }
 
-    /* Match Chapter 1's panel and enlarged-image sizing. */
+    /* Match Chapter 7's panel, tab, and enlarged-image sizing. */
     :root {
       --chapter-card-height: clamp(160px, calc((100dvh - 320px) / 2), 360px);
+      --pagination-clearance: 6rem;
     }
 
     .content-border {
@@ -3922,7 +3923,7 @@
       gap: 1.5rem;
       width: 92%;
       margin-top: 2.5rem;
-      margin-bottom: 0;
+      margin-bottom: 7rem;
     }
 
     .chapter-left {
@@ -3980,6 +3981,7 @@
     }
 
     .dummy-answer.hidden,
+    .real-answer.hidden,
     .threeD-white-box.hidden {
       display: none;
     }
@@ -4054,7 +4056,7 @@
 
     .threeD-text {
       right: 1rem;
-      bottom: 2rem;
+      bottom: 1rem;
       left: 1rem;
       text-align: center;
     }
@@ -4072,6 +4074,13 @@
       height: auto;
       margin: 0;
       overflow: hidden;
+      border-radius: 0.5rem;
+    }
+
+    .modal-white-box.answer-modal {
+      inset: 2rem;
+      z-index: 62;
+      border-radius: 0.5rem;
     }
 
     .modal-white-box:not(.hidden) {
@@ -4102,6 +4111,15 @@
       height: auto;
       padding: 0;
       object-fit: contain;
+    }
+
+    .answer-modal .content-modal {
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .answer-modal .content-modal > img {
+      width: auto;
+      height: auto;
     }
 
     .content-modal .inside-content-border,
@@ -4137,7 +4155,8 @@
         min-height: 0;
       }
 
-      .modal-white-box {
+      .modal-white-box,
+      .modal-white-box.answer-modal {
         inset: 1rem;
       }
 
@@ -4146,10 +4165,10 @@
       }
     }
 
-    /* Fit the panels and tabs above pagination on short landscape screens. */
+    /* Keep the panels and tabs above pagination on short landscape screens. */
     @media (min-width: 768px) and (orientation: landscape) and (max-height: 600px) {
       :root {
-        --chapter-card-height: clamp(100px, calc((100dvh - 180px) / 2), 175px);
+        --chapter-card-height: clamp(100px, calc((100dvh - 290px) / 2), 175px);
       }
 
       .content-border {
@@ -4208,25 +4227,65 @@
       }
     }
 
-    /* 768-1023px landscape: adjust the 3D caption here. */
-    @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+    /* Keep the 3D panel stable while Jawapan opens and closes. */
+    @media (min-width: 768px) and (orientation: landscape) {
+      .content-border {
+        grid-template-rows: calc(var(--chapter-card-height) + var(--chapter-card-height) + 3rem);
+      }
+
+      .chapter-left {
+        height: 100%;
+        min-height: 0;
+      }
+
+      .answer-margin {
+        flex: 0 0 auto;
+        min-height: 0;
+      }
+
+      .dummy-answer {
+        flex: none;
+        height: clamp(4rem, 10dvh, 7rem);
+        min-height: 0;
+      }
+
       .real-answer {
-        flex: 0 0 var(--chapter-card-height);
+        flex: none;
+        height: auto;
         max-height: var(--chapter-card-height);
       }
 
       .real-answer .pad-ans {
-        height: 100%;
+        height: auto;
+        min-height: 0;
         overflow: hidden;
       }
 
       .real-answer .pad-ans img {
         display: block;
         width: auto;
-        height: 100%;
+        height: auto;
         max-width: 100%;
-        max-height: 100%;
+        max-height: calc(var(--chapter-card-height) - 2rem);
         object-fit: contain;
+      }
+
+      .video-white-box {
+        height: 100%;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+      .inside-image-content {
+        padding: 0.5rem;
+      }
+
+      .real-answer .pad-ans {
+        padding: 0.25rem;
+      }
+
+      .real-answer .pad-ans img {
+        max-height: calc(var(--chapter-card-height) - 0.5rem);
       }
 
       #model-container {
@@ -4242,7 +4301,7 @@
       }
     }
 
-    @media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) and (max-height: 600px) {
+    @media (min-width: 768px) and (orientation: landscape) and (max-height: 600px) {
       .content-border {
         grid-template-rows: calc(var(--chapter-card-height) + var(--chapter-card-height) + 2.75rem);
       }
@@ -4253,15 +4312,19 @@
       }
     }
 
-    /* iPad Mini landscape: position the caption against the full tutorial panel. */
-    @media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) {
-      #model-container {
-        width: 100%;
-        height: 100%;
+    @media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) and (min-height: 601px) {
+      .page-nav {
+        bottom: 2rem;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 480px) {
+      :root {
+        --pagination-clearance: 3.5rem;
       }
 
-      #model-container .threeD-text {
-        bottom: 1rem;
+      .page-nav {
+        bottom: 0.5rem;
       }
     }
   </style>
@@ -4590,6 +4653,7 @@
     }
 
     function loadTab() {
+      if (!modal.classList.contains("hidden")) closeImageModal();
       const tab = tabs[currentTab];
 
       // Inject the question and diagram into the container
@@ -4685,7 +4749,7 @@
       document
         .getElementById("zoom-answer-btn")
         .addEventListener("click", () => {
-          openImageModal("Jawapan", '<img src="' + tab.answer + '" alt="Answer Image" />');
+          openImageModal("Jawapan", '<img src="' + tab.answer + '" alt="Answer Image" />', true);
         });
 
 
@@ -4761,15 +4825,19 @@
     const modalBtn = document.getElementById("X");
     const imageOverlay = document.getElementById("image-overlay");
 
-    function openImageModal(title, content) {
+    function openImageModal(title, content, isAnswer = false) {
       modalTitle.textContent = title;
       modalContent.innerHTML = content;
+      modal.classList.toggle("answer-modal", isAnswer);
+      document.querySelector(".page-nav").classList.toggle("hidden", isAnswer);
       modal.classList.remove("hidden");
       imageOverlay.classList.remove("hidden");
     }
 
     function closeImageModal() {
       modal.classList.add("hidden");
+      modal.classList.remove("answer-modal");
+      document.querySelector(".page-nav").classList.remove("hidden");
       imageOverlay.classList.add("hidden");
       modalContent.innerHTML = "";
     }
